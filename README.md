@@ -208,7 +208,7 @@ prompt-talisman-skill/
 │       └── references/
 │           └── examples.md              # Multi-lineage Before/After examples
 ├── template/
-│   └── SKILL.md                         # Starter template for new skills
+│   └── SKILL.template.md                # Starter template for new skills
 ├── install.sh                           # One-line installer for macOS / Linux
 ├── install.ps1                          # One-line installer for Windows PowerShell
 ├── CONTRIBUTING.md                      # Guide for submitting new skills
@@ -228,7 +228,7 @@ prompt-talisman-skill/
 
 ## Contributing
 
-Have a wildly fun yet genuinely useful Skill idea? Check out [CONTRIBUTING.md](CONTRIBUTING.md) and start from [template/SKILL.md](template/SKILL.md).
+Have a wildly fun yet genuinely useful Skill idea? Check out [CONTRIBUTING.md](CONTRIBUTING.md) and start from [template/SKILL.template.md](template/SKILL.template.md).
 
 ## License
 

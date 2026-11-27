@@ -208,7 +208,7 @@ prompt-talisman-skill/
 │       └── references/
 │           └── examples.md              # 多流派示范案例（按需加载）
 ├── template/
-│   └── SKILL.md                         # 新建 Skill 脚手架模板
+│   └── SKILL.template.md                # 新建 Skill 脚手架模板
 ├── install.sh                           # macOS / Linux 一键安装脚本
 ├── install.ps1                          # Windows PowerShell 一键安装脚本
 ├── CONTRIBUTING.md                      # 贡献新 Skill 指南
@@ -228,7 +228,7 @@ prompt-talisman-skill/
 
 ## 参与贡献
 
-如果你有好玩的 Skill 创意，欢迎阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，直接复制 [template/SKILL.md](template/SKILL.md) 开始创作并提交 PR。
+如果你有好玩的 Skill 创意，欢迎阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，直接复制 [template/SKILL.template.md](template/SKILL.template.md) 开始创作并提交 PR。
 
 ## 开源协议
 

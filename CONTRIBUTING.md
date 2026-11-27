@@ -14,6 +14,6 @@ We welcome creative, funny, and genuinely useful AI Agent Skills!
 3. **Progressive Disclosure**:
    - Keep `SKILL.md` concise (~100–250 lines). Put extensive examples, tables, or word banks in `references/`, helper code in `scripts/`, and static templates in `assets/`.
 4. **Register Your Skill**:
-   - Copy `template/SKILL.md` as your starting point.
+   - Copy `template/SKILL.template.md` to `skills/<your-skill-name>/SKILL.md` as your starting point.
    - Add an entry to `.claude-plugin/marketplace.json`.
    - Add your skill to the catalog tables in `README.md` and `README_CN.md`.
