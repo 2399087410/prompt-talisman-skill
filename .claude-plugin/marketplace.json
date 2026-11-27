@@ -1,0 +1,22 @@
+{
+  "name": "prompt-talisman-skill",
+  "owner": {
+    "name": "心照",
+    "url": "https://github.com/2399087410"
+  },
+  "metadata": {
+    "description": "A curated collection of fun, creative, yet technically sharp AI Agent Skills — install only what you need.",
+    "version": "1.2.0"
+  },
+  "plugins": [
+    {
+      "name": "talisman",
+      "description": "Invoke /talisman to pick from 8 built-in personas (Taoist, Buddhist, Biblical, Cyber-Tech-Priest, Confucian, Wuxia, Cthulhu, Imperial) or custom styles, with configurable scope (session/project/global), trigger mode (always/conditional/manual), and verbosity (compact/full).",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/talisman"
+      ]
+    }
+  ]
+}
