@@ -109,34 +109,70 @@
 
 ## 快速安装（按需取用）
 
-### 方式一：通用 CLI（`npx skills`）—— 推荐
+### 方式一：通用 Skills CLI（`npx` / `npm` / `pnpm`）—— 推荐
 
 **只安装单个 Skill**（无需克隆整个仓库）：
 
 ```bash
+# 使用 npx
 npx skills add 2399087410/prompt-talisman-skill --skill talisman
+
+# 使用 npm
+npm exec -- skills add 2399087410/prompt-talisman-skill --skill talisman
+
+# 使用 pnpm
+pnpm dlx skills add 2399087410/prompt-talisman-skill --skill talisman
 ```
 
-**交互式自由勾选**要安装的 Skill：
+**交互式自由勾选**或**全局安装（`-g`，所有项目生效）**：
 
 ```bash
+# 交互式挑选要安装的 Skill
 npx skills add 2399087410/prompt-talisman-skill
+pnpm dlx skills add 2399087410/prompt-talisman-skill
+
+# 全局安装 (-g)
+npx skills add 2399087410/prompt-talisman-skill --skill talisman -g
+npm exec -- skills add 2399087410/prompt-talisman-skill --skill talisman -g
+pnpm dlx skills add 2399087410/prompt-talisman-skill --skill talisman -g
 ```
 
-**全局安装**（加 `-g`，所有项目生效）：
+### 方式二：一键脚本安装（`curl` / PowerShell —— 无需 Node.js）
+
+**macOS / Linux（`install.sh`）：**
 
 ```bash
-npx skills add 2399087410/prompt-talisman-skill --skill talisman -g
+# 安装 talisman 到当前项目 (.agents/skills/talisman)
+curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- talisman
+
+# 全局安装并指定客户端（universal | claude | cursor | antigravity）
+curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- talisman -g --client claude
+
+# 查看仓库内所有可安装 Skill
+curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- --list
 ```
 
-### 方式二：Claude Code 插件市场
+**Windows PowerShell（`install.ps1`）：**
+
+```powershell
+# 安装 talisman 到当前项目 (.agents\skills\talisman)
+irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1 | iex
+
+# 全局安装并指定客户端（universal | claude | cursor | antigravity）
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1))) -Skill talisman -Global -Client claude
+
+# 查看仓库内所有可安装 Skill
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1))) -List
+```
+
+### 方式三：Claude Code 插件市场
 
 ```text
 /plugin marketplace add 2399087410/prompt-talisman-skill
 /plugin install talisman@prompt-talisman-skill
 ```
 
-### 方式三：手动复制（Antigravity / Cursor / Codex / Gemini CLI）
+### 方式四：手动复制（Antigravity / Cursor / Codex / Gemini CLI）
 
 将 `skills/<skill-name>/` 整个子目录复制到对应 Agent 的 skills 目录即可：
 
@@ -169,6 +205,8 @@ prompt-talisman-skill/
 │           └── examples.md              # 多流派示范案例（按需加载）
 ├── template/
 │   └── SKILL.md                         # 新建 Skill 脚手架模板
+├── install.sh                           # macOS / Linux 一键安装脚本
+├── install.ps1                          # Windows PowerShell 一键安装脚本
 ├── CONTRIBUTING.md                      # 贡献新 Skill 指南
 ├── README.md                            # 英文主文档
 ├── README_CN.md                         # 中文文档

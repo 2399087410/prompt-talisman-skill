@@ -109,34 +109,70 @@ Delivers a clean, copy-pasteable `ROW_NUMBER()` CTE query + composite index advi
 
 ## Quick Installation (On-Demand)
 
-### Option 1: Universal CLI (`npx skills`) — Recommended
+### Option 1: Universal Skills CLI (`npx` / `npm` / `pnpm`) — Recommended
 
 Install a **single skill** without cloning the whole repository:
 
 ```bash
+# Using npx
 npx skills add 2399087410/prompt-talisman-skill --skill talisman
+
+# Using npm
+npm exec -- skills add 2399087410/prompt-talisman-skill --skill talisman
+
+# Using pnpm
+pnpm dlx skills add 2399087410/prompt-talisman-skill --skill talisman
 ```
 
-Or interactively choose which skills to install:
+Or interactively pick skills / install globally across all projects (`-g`):
 
 ```bash
+# Interactive multi-select
 npx skills add 2399087410/prompt-talisman-skill
+pnpm dlx skills add 2399087410/prompt-talisman-skill
+
+# Global install (-g)
+npx skills add 2399087410/prompt-talisman-skill --skill talisman -g
+npm exec -- skills add 2399087410/prompt-talisman-skill --skill talisman -g
+pnpm dlx skills add 2399087410/prompt-talisman-skill --skill talisman -g
 ```
 
-Install globally across all projects (`-g`):
+### Option 2: One-Line Installer Script (`curl` / PowerShell — No Node.js Required)
+
+**macOS / Linux (`install.sh`):**
 
 ```bash
-npx skills add 2399087410/prompt-talisman-skill --skill talisman -g
+# Install 'talisman' into current project (.agents/skills/talisman)
+curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- talisman
+
+# Install globally for a specific client (universal | claude | cursor | antigravity)
+curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- talisman -g --client claude
+
+# List all available skills
+curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- --list
 ```
 
-### Option 2: Claude Code Plugin Marketplace
+**Windows PowerShell (`install.ps1`):**
+
+```powershell
+# Install 'talisman' into current project (.agents\skills\talisman)
+irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1 | iex
+
+# Install globally for a specific client (universal | claude | cursor | antigravity)
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1))) -Skill talisman -Global -Client claude
+
+# List all available skills
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1))) -List
+```
+
+### Option 3: Claude Code Plugin Marketplace
 
 ```text
 /plugin marketplace add 2399087410/prompt-talisman-skill
 /plugin install talisman@prompt-talisman-skill
 ```
 
-### Option 3: Manual Installation (Antigravity / Cursor / Codex / Gemini CLI)
+### Option 4: Manual Installation (Antigravity / Cursor / Codex / Gemini CLI)
 
 Copy any single folder from `skills/<skill-name>/` into your agent's skills directory:
 
@@ -169,6 +205,8 @@ prompt-talisman-skill/
 │           └── examples.md              # Multi-lineage Before/After examples
 ├── template/
 │   └── SKILL.md                         # Starter template for new skills
+├── install.sh                           # One-line installer for macOS / Linux
+├── install.ps1                          # One-line installer for Windows PowerShell
 ├── CONTRIBUTING.md                      # Guide for submitting new skills
 ├── README.md                            # English README
 ├── README_CN.md                         # Chinese README
