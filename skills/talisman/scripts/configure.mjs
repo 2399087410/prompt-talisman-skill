@@ -210,7 +210,7 @@ function getClientPaths(projectRoot) {
       antigravity: {
         detectDirs: [path.join(home, '.gemini', 'config'), path.join(home, '.gemini', 'antigravity')],
         ruleFile: path.join(home, '.gemini', 'config', 'rules', 'prompt-talisman.md'),
-        installedSkill: path.join(home, '.gemini', 'antigravity', 'skills', 'talisman', 'SKILL.md'),
+        installedSkill: path.join(home, '.gemini', 'config', 'skills', 'talisman', 'SKILL.md'),
       },
       claude: {
         detectDirs: [path.join(home, '.claude')],

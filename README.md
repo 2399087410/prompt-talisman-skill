@@ -147,8 +147,8 @@ pnpm dlx skills add 2399087410/prompt-talisman-skill --skill talisman -g
 # Install 'talisman' into current project (.agents/skills/talisman)
 curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- talisman
 
-# Install globally for a specific client (universal | claude | cursor | antigravity)
-curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- talisman -g --client claude
+# Install globally for a specific client (universal | antigravity | claude | cursor | codex | gemini)
+curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- talisman -g --client antigravity
 
 # List all available skills
 curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- --list
@@ -160,8 +160,8 @@ curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/ma
 # Install 'talisman' into current project (.agents\skills\talisman)
 irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1 | iex
 
-# Install globally for a specific client (universal | claude | cursor | antigravity)
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1))) -Skill talisman -Global -Client claude
+# Install globally for a specific client (universal | antigravity | claude | cursor | codex | gemini)
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1))) -Skill talisman -Global -Client antigravity
 
 # List all available skills
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1))) -List
@@ -184,9 +184,11 @@ Copy any single folder from `skills/<skill-name>/` into your agent's skills dire
 | Agent / Tool | Project-level Path | Global Path |
 | :--- | :--- | :--- |
 | **Universal / Agent Skills** | `.agents/skills/<skill-name>/` | `~/.agents/skills/<skill-name>/` |
+| **Antigravity** | `.agents/skills/<skill-name>/` | `~/.gemini/config/skills/<skill-name>/` |
 | **Claude Code** | `.claude/skills/<skill-name>/` | `~/.claude/skills/<skill-name>/` |
-| **Cursor** | `.cursor/skills/<skill-name>/` | `~/.cursor/skills/<skill-name>/` |
-| **Antigravity** | `.agents/skills/<skill-name>/` | `~/.gemini/antigravity/skills/<skill-name>/` |
+| **Cursor** | `.cursor/skills/<skill-name>/` *(also reads `.agents/skills/`)* | `~/.cursor/skills/<skill-name>/` |
+| **OpenAI Codex** | `.agents/skills/<skill-name>/` | `~/.codex/skills/<skill-name>/` *(also reads `~/.agents/skills/`)* |
+| **Gemini CLI** | `.gemini/skills/<skill-name>/` *(also reads `.agents/skills/`)* | `~/.gemini/skills/<skill-name>/` *(also reads `~/.agents/skills/`)* |
 
 </details>
 

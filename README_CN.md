@@ -147,8 +147,8 @@ pnpm dlx skills add 2399087410/prompt-talisman-skill --skill talisman -g
 # 安装 talisman 到当前项目 (.agents/skills/talisman)
 curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- talisman
 
-# 全局安装并指定客户端（universal | claude | cursor | antigravity）
-curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- talisman -g --client claude
+# 全局安装并指定客户端（universal | antigravity | claude | cursor | codex | gemini）
+curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- talisman -g --client antigravity
 
 # 查看仓库内所有可安装 Skill
 curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.sh | bash -s -- --list
@@ -160,8 +160,8 @@ curl -fsSL https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/ma
 # 安装 talisman 到当前项目 (.agents\skills\talisman)
 irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1 | iex
 
-# 全局安装并指定客户端（universal | claude | cursor | antigravity）
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1))) -Skill talisman -Global -Client claude
+# 全局安装并指定客户端（universal | antigravity | claude | cursor | codex | gemini）
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1))) -Skill talisman -Global -Client antigravity
 
 # 查看仓库内所有可安装 Skill
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/install.ps1))) -List
@@ -184,9 +184,11 @@ irm https://raw.githubusercontent.com/2399087410/prompt-talisman-skill/main/inst
 | 客户端 / 工具 | 项目级路径 | 全局路径 |
 | :--- | :--- | :--- |
 | **通用标准（Agent Skills）** | `.agents/skills/<skill-name>/` | `~/.agents/skills/<skill-name>/` |
+| **Antigravity** | `.agents/skills/<skill-name>/` | `~/.gemini/config/skills/<skill-name>/` |
 | **Claude Code** | `.claude/skills/<skill-name>/` | `~/.claude/skills/<skill-name>/` |
-| **Cursor** | `.cursor/skills/<skill-name>/` | `~/.cursor/skills/<skill-name>/` |
-| **Antigravity** | `.agents/skills/<skill-name>/` | `~/.gemini/antigravity/skills/<skill-name>/` |
+| **Cursor** | `.cursor/skills/<skill-name>/` *(也兼容 `.agents/skills/`)* | `~/.cursor/skills/<skill-name>/` |
+| **OpenAI Codex** | `.agents/skills/<skill-name>/` | `~/.codex/skills/<skill-name>/` *(也兼容 `~/.agents/skills/`)* |
+| **Gemini CLI** | `.gemini/skills/<skill-name>/` *(也兼容 `.agents/skills/`)* | `~/.gemini/skills/<skill-name>/` *(也兼容 `~/.agents/skills/`)* |
 
 </details>
 

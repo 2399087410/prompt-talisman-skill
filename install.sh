@@ -20,7 +20,7 @@ Usage:
 
 Options:
   -g, --global              Install globally instead of into the current project
-  -c, --client <name>       Target client: universal | claude | cursor | antigravity (default: universal)
+  -c, --client <name>       Target client: universal | antigravity | claude | cursor | codex | gemini (default: universal)
   -t, --target <dir>        Custom destination directory (overrides --global and --client)
   -l, --list                List available skills in the repository
   -h, --help                Show this help message
@@ -88,17 +88,23 @@ resolve_dest_root() {
     universal)
       if [[ "$SCOPE" == "global" ]]; then printf '%s/.agents/skills' "$HOME"; else printf '.agents/skills'; fi
       ;;
+    antigravity)
+      if [[ "$SCOPE" == "global" ]]; then printf '%s/.gemini/config/skills' "$HOME"; else printf '.agents/skills'; fi
+      ;;
     claude)
       if [[ "$SCOPE" == "global" ]]; then printf '%s/.claude/skills' "$HOME"; else printf '.claude/skills'; fi
       ;;
     cursor)
       if [[ "$SCOPE" == "global" ]]; then printf '%s/.cursor/skills' "$HOME"; else printf '.cursor/skills'; fi
       ;;
-    antigravity)
-      if [[ "$SCOPE" == "global" ]]; then printf '%s/.gemini/antigravity/skills' "$HOME"; else printf '.agents/skills'; fi
+    codex)
+      if [[ "$SCOPE" == "global" ]]; then printf '%s/.codex/skills' "$HOME"; else printf '.agents/skills'; fi
+      ;;
+    gemini)
+      if [[ "$SCOPE" == "global" ]]; then printf '%s/.gemini/skills' "$HOME"; else printf '.gemini/skills'; fi
       ;;
     *)
-      echo "Error: Unknown client '$CLIENT'. Choose from: universal, claude, cursor, antigravity." >&2
+      echo "Error: Unknown client '$CLIENT'. Choose from: universal, antigravity, claude, cursor, codex, gemini." >&2
       exit 1
       ;;
   esac

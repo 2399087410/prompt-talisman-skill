@@ -12,7 +12,7 @@
 param(
     [string]$Skill = $(if ($env:TALISMAN_SKILL) { $env:TALISMAN_SKILL } else { 'talisman' }),
     [switch]$Global = $(if ($env:TALISMAN_GLOBAL -in @('1', 'true', 'TRUE')) { $true } else { $false }),
-    [ValidateSet('universal', 'claude', 'cursor', 'antigravity')]
+    [ValidateSet('universal', 'antigravity', 'claude', 'cursor', 'codex', 'gemini')]
     [string]$Client = $(if ($env:TALISMAN_CLIENT) { $env:TALISMAN_CLIENT } else { 'universal' }),
     [string]$Target = $env:TALISMAN_TARGET,
     [switch]$List
@@ -36,9 +36,11 @@ function Resolve-DestRoot {
     $homeDir = $HOME
     switch ($Client) {
         'universal'   { if ($Global) { return Join-Path $homeDir '.agents\skills' } else { return '.agents\skills' } }
+        'antigravity' { if ($Global) { return Join-Path $homeDir '.gemini\config\skills' } else { return '.agents\skills' } }
         'claude'      { if ($Global) { return Join-Path $homeDir '.claude\skills' } else { return '.claude\skills' } }
         'cursor'      { if ($Global) { return Join-Path $homeDir '.cursor\skills' } else { return '.cursor\skills' } }
-        'antigravity' { if ($Global) { return Join-Path $homeDir '.gemini\antigravity\skills' } else { return '.agents\skills' } }
+        'codex'       { if ($Global) { return Join-Path $homeDir '.codex\skills' } else { return '.agents\skills' } }
+        'gemini'      { if ($Global) { return Join-Path $homeDir '.gemini\skills' } else { return '.gemini\skills' } }
     }
 }
 
